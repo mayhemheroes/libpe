@@ -1,0 +1,14 @@
+# libFuzzer target: /mayhem/fuzz-parse is compiled with -fsanitize=fuzzer. `libfuzzer: true`
+# tells Mayhem to drive it as a libFuzzer harness (the engine delivers inputs) — without it Mayhem
+# starts 0 workers and the run dies.
+project: libpe
+target: fuzz-parse
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-parse/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz-parse
+    libfuzzer: true
+    max_length: 125000
